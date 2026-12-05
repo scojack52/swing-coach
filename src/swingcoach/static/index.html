@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swing Coach</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f4efe4' stroke='%231c1915' stroke-width='3'/%3E%3Cpath d='M20 12c8 10 8 30 0 40' fill='none' stroke='%23b6402e' stroke-width='3'/%3E%3Cpath d='M44 12c-8 10-8 30 0 40' fill='none' stroke='%23b6402e' stroke-width='3'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <svg class="ball" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="28" fill="#f6f1e6" stroke="#1c1915" stroke-width="2.5" />
+          <path d="M20 12c8 10 8 30 0 40" fill="none" stroke="#b6402e" stroke-width="2.5" />
+          <path d="M44 12c-8 10-8 30 0 40" fill="none" stroke="#b6402e" stroke-width="2.5" />
+        </svg>
+        <div>
+          <p class="eyebrow">For the backyard and the cage</p>
+          <h1>Swing Coach</h1>
+        </div>
+      </div>
+      <p class="lede">
+        Film one swing. The page finds the body, measures a few mechanics, and draws them on the frames.
+        If you ask, Grok turns those numbers into three cues a player can take to the next practice.
+      </p>
+    </header>
+
+    <main>
+      <section class="sheet" aria-labelledby="setup-heading">
+        <h2 id="setup-heading">Read a swing</h2>
+        <p class="quiet">
+          Side view is the better angle: open side, about waist height, helmet to back foot, with room in front of the hands.
+          Right-handed hitters are filmed from the first-base side. One person in the frame.
+        </p>
+
+        <label class="drop" id="drop">
+          <input id="file" type="file" accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v,.avi" />
+          <span id="file-label">Drop a swing here, or click to choose a file.</span>
+          <span class="hint">mp4, mov, or webm. The video stays on this computer.</span>
+        </label>
+
+        <div class="options">
+          <fieldset>
+            <legend>Hitter</legend>
+            <div class="segment" role="group" aria-label="Batter handedness">
+              <button type="button" data-group="hand" data-value="right" aria-pressed="true">Right-handed</button>
+              <button type="button" data-group="hand" data-value="left" aria-pressed="false">Left-handed</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Camera</legend>
+            <div class="segment" role="group" aria-label="Camera view">
+              <button type="button" data-group="view" data-value="side" aria-pressed="true">Side view</button>
+              <button type="button" data-group="view" data-value="front" aria-pressed="false">Front view</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <label class="check">
+          <input id="use-grok" type="checkbox" />
+          <span>
+            <strong>Ask Grok for three cues</strong>
+            <span id="grok-hint" class="hint">Checking whether an API key is set…</span>
+          </span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="primary" id="analyze" disabled>Read this swing</button>
+          <button type="button" class="ghost" id="demo-steady">Demo a solid swing</button>
+          <button type="button" class="ghost" id="demo-lunging">Demo a swing that needs work</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section class="sheet" id="results" hidden aria-live="polite">
+        <div class="results-head">
+          <h2 id="results-title">This swing</h2>
+          <p id="results-meta" class="quiet"></p>
+        </div>
+        <div class="film" id="film"></div>
+        <video id="overlay" controls playsinline></video>
+        <ul id="notes" class="notes"></ul>
+
+        <h3>Measurements</h3>
+        <p class="quiet">The green stretch is the usual range for a youth or high-school hitter. The mark is this swing. The ranges live in <code>ideal.py</code> and are coaching heuristics, not a lab standard.</p>
+        <div id="meters" class="meters"></div>
+
+        <div id="banner" class="banner"></div>
+        <p id="summary" class="summary"></p>
+        <div id="cues" class="cues"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        A youth player's video is sensitive. This page processes it locally. Asking Grok sends four still frames and the numbers to xAI, not the whole video.
+        Do not commit footage of kids to the repository. There is no account and nothing is kept after the page responds.
+      </p>
+    </footer>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
