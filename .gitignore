@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+.models/
+swingcoach-out/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# Phone video does not belong in this repo. Use your own footage locally,
+# or run `swingcoach demo` for a synthetic swing.
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.webm
+*.mkv
